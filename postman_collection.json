@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "ExpertGuard API",
+    "description": "API collection for ExpertGuard platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Password123\",\n  \"role\": \"buyer\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/auth/register"}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"buyer@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/auth/login"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/products?verified=true"}
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/products/:id"}
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {"key": "title", "value": "Test Product"},
+                {"key": "description", "value": "Test Description"},
+                {"key": "category", "value": "electronics"},
+                {"key": "originalPrice", "value": "500"}
+              ]
+            },
+            "url": {"raw": "{{baseUrl}}/products"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bids",
+      "item": [
+        {
+          "name": "Place Bid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 450\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/products/:id/bids"}
+          }
+        },
+        {
+          "name": "Get Bids",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/products/:id/bids"}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:5000/api"}
+  ]
+}
